@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -16,19 +16,25 @@ public class Shotgun : Gun
         {
             GameObject bullet = ObjectPool.Instance.GetObject(bulletPrefab);
             bullet.transform.position = muzzlePos.position;
+            Bullet bulletComponent = bullet.GetComponent<Bullet>();
+            bulletComponent.SetOwner(GetOwner());
+            bulletComponent.damage = damage;
 
             if (bulletNum % 2 == 1)
             {
-                bullet.GetComponent<Bullet>().SetSpeed(Quaternion.AngleAxis(bulletAngle * (i - median), Vector3.forward) * direction);
+                bulletComponent.SetSpeed(Quaternion.AngleAxis(bulletAngle * (i - median), Vector3.forward) * direction);
             }
             else
             {
-                bullet.GetComponent<Bullet>().SetSpeed(Quaternion.AngleAxis(bulletAngle * (i - median) + bulletAngle / 2, Vector3.forward) * direction);
+                bulletComponent.SetSpeed(Quaternion.AngleAxis(bulletAngle * (i - median) + bulletAngle / 2, Vector3.forward) * direction);
             }
         }
 
-        GameObject shell = ObjectPool.Instance.GetObject(shellPrefab);
-        shell.transform.position = shellPos.position;
-        shell.transform.rotation = shellPos.rotation;
+        if (shellPrefab != null)
+        {
+            GameObject shell = ObjectPool.Instance.GetObject(shellPrefab);
+            shell.transform.position = shellPos.position;
+            shell.transform.rotation = shellPos.rotation;
+        }
     }
 }

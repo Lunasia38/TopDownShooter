@@ -377,3 +377,8 @@ Assets/
 - **射击频率**: 各武器 → Gun → interval
 - **子弹速度**: Bullet/Rocket 预制体 → speed
 - **散射角度**: Shotgun/RocketLauncher → bulletAngle/rocketAngle
+
+### 修改规则
+
+1. 修改的时候要保证未来能够随时扩展，不能完全写死，这是要严格遵守的规则
+2. 修改要保证变量的统一命名规范，避免使用不同的命名规范，同个对象使用一个变量名

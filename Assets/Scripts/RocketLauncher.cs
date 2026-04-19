@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -22,6 +22,9 @@ public class RocketLauncher : Gun
         {
             GameObject bullet = ObjectPool.Instance.GetObject(bulletPrefab);
             bullet.transform.position = muzzlePos.position;
+            Rocket rocket = bullet.GetComponent<Rocket>();
+            rocket.SetOwner(GetOwner());
+            rocket.damage = damage;
 
             if (rocketNum % 2 == 1)
             {
@@ -31,7 +34,7 @@ public class RocketLauncher : Gun
             {
                 bullet.transform.right = Quaternion.AngleAxis(rocketAngle * (i - median) + rocketAngle / 2, Vector3.forward) * direction;
             }
-            bullet.GetComponent<Rocket>().SetTarget(mousePos);
+            rocket.SetTarget(mousePos);
         }
     }
 }
