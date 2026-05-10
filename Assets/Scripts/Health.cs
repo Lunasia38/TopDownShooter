@@ -66,6 +66,28 @@ public class Health : MonoBehaviour
         isDead = false;
     }
 
+    public void SetMaxHealth(int newMaxHealth)
+    {
+        maxHealth = Mathf.Max(1, newMaxHealth);
+        if (currentHealth > maxHealth)
+            currentHealth = maxHealth;
+    }
+
+    public void SetCurrentHealth(int newCurrentHealth)
+    {
+        currentHealth = Mathf.Clamp(newCurrentHealth, 0, maxHealth);
+        isDead = currentHealth <= 0;
+    }
+
+    public void Heal(int healAmount)
+    {
+        if (isDead || healAmount <= 0)
+            return;
+
+        currentHealth = Mathf.Min(maxHealth, currentHealth + healAmount);
+        Damaged?.Invoke(currentHealth, maxHealth);
+    }
+
     private IEnumerator InvincibleCoroutine()
     {
         isInvincible = true;

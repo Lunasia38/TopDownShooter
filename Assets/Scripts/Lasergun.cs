@@ -24,6 +24,7 @@ public class Lasergun : Gun
             isShooting = true;
             laser.enabled = true;
             effect.SetActive(true);
+            ConsumeWeaponShot();
         }
         else if (!shouldFire && isShooting)
         {

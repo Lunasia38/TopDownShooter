@@ -36,5 +36,7 @@ public class RocketLauncher : Gun
             }
             rocket.SetTarget(mousePos);
         }
+
+        ConsumeWeaponShot();
     }
 }

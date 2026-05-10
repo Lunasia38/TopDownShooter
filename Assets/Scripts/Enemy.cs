@@ -9,6 +9,7 @@ public enum EnemyState
 }
 
 [RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(Collider2D))]
 [RequireComponent(typeof(Animator))]
 [RequireComponent(typeof(Health))]
 public class Enemy : MonoBehaviour
@@ -46,6 +47,7 @@ public class Enemy : MonoBehaviour
     private void Awake()
     {
         CacheReferences();
+        EnsureColliderConfig();
         health.Damaged += OnEnemyDamaged;
         health.Died += OnEnemyDie;
     }
@@ -53,6 +55,8 @@ public class Enemy : MonoBehaviour
     private void Start()
     {
         CacheReferences();
+        EnsureColliderConfig();
+        EnsureEnemyLayer();
         CachePlayer();
 
         if (!hasInitializedPatrolCenter)
@@ -67,6 +71,8 @@ public class Enemy : MonoBehaviour
     private void OnEnable()
     {
         CacheReferences();
+        EnsureColliderConfig();
+        EnsureEnemyLayer();
         CachePlayer();
 
         if (!hasInitializedPatrolCenter)
@@ -359,6 +365,32 @@ public class Enemy : MonoBehaviour
         animator = GetComponent<Animator>();
         colliders2D = GetComponentsInChildren<Collider2D>(true);
         spriteRenderers = GetComponentsInChildren<SpriteRenderer>(true);
+    }
+
+    private void EnsureEnemyLayer()
+    {
+        int enemyLayer = LayerMask.NameToLayer("Enemy");
+        if (enemyLayer >= 0 && gameObject.layer != enemyLayer)
+            gameObject.layer = enemyLayer;
+    }
+
+    private void EnsureColliderConfig()
+    {
+        Collider2D col = GetComponent<Collider2D>();
+        if (col == null)
+            return;
+
+        if (col.isTrigger)
+            col.isTrigger = false;
+
+        if (rigidbody2D != null && rigidbody2D.bodyType != RigidbodyType2D.Dynamic)
+            rigidbody2D.bodyType = RigidbodyType2D.Dynamic;
+
+        if (rigidbody2D != null)
+        {
+            rigidbody2D.constraints = RigidbodyConstraints2D.FreezeRotation;
+            rigidbody2D.gravityScale = 0f;
+        }
     }
 
     private void CachePlayer()

@@ -23,11 +23,13 @@ public class Rifle : Gun
         tracer.SetPosition(0, muzzlePos.position);
         tracer.SetPosition(1, endPoint);
 
-        if (shellPrefab != null)
+        if (shellPrefab != null && shellPos != null)
         {
             GameObject shell = ObjectPool.Instance.GetObject(shellPrefab);
             shell.transform.position = shellPos.position;
             shell.transform.rotation = shellPos.rotation;
         }
+
+        ConsumeWeaponShot();
     }
 }

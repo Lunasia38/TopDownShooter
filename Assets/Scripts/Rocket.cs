@@ -24,6 +24,7 @@ public class Rocket : MonoBehaviour
         arrived = false;
         owner = null;
         rigidbody.linearVelocity = Vector2.zero;
+        gameObject.layer = 0;
     }
 
     public void SetTarget(Vector2 _target)

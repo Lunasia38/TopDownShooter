@@ -30,11 +30,13 @@ public class Shotgun : Gun
             }
         }
 
-        if (shellPrefab != null)
+        if (shellPrefab != null && shellPos != null)
         {
             GameObject shell = ObjectPool.Instance.GetObject(shellPrefab);
             shell.transform.position = shellPos.position;
             shell.transform.rotation = shellPos.rotation;
         }
+
+        ConsumeWeaponShot();
     }
 }

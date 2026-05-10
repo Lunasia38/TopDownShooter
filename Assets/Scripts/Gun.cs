@@ -61,6 +61,10 @@ public class Gun : MonoBehaviour
 
     protected virtual bool ShouldFire()
     {
+        PlayerMovement playerMovement = GetComponentInParent<PlayerMovement>();
+        if (playerMovement != null && playerMovement.IsUsingItem)
+            return false;
+
         return Input.GetButton("Fire1");  // 默认鼠标左键按住连发
     }
 
@@ -108,12 +112,14 @@ public class Gun : MonoBehaviour
         bulletComponent.damage = damage;
 
         // 5. 生成弹壳（可选）
-        if (shellPrefab != null)
+        if (shellPrefab != null && shellPos != null)
         {
             GameObject shell = ObjectPool.Instance.GetObject(shellPrefab);
             shell.transform.position = shellPos.position;
             shell.transform.rotation = shellPos.rotation;
         }
+
+        ConsumeWeaponShot();
     }
 
     protected bool TryGetRaycastHit(float distance, out RaycastHit2D validHit)
@@ -143,5 +149,13 @@ public class Gun : MonoBehaviour
     private bool IsOwnerCollider(Collider2D collider)
     {
         return collider.transform.root.gameObject == GetOwner();
+    }
+
+    protected void ConsumeWeaponShot()
+    {
+        if (this is EnemyGun || this is FistGun)
+            return;
+
+        InventoryManager.Instance?.DecrementWeaponShots();
     }
 }

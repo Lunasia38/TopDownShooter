@@ -19,6 +19,8 @@ public class Bullet : MonoBehaviour
     private void OnEnable()
     {
         rigidbody.linearVelocity = Vector2.zero;
+        gameObject.layer = 0;
+        owner = null;
     }
 
     public void SetSpeed(Vector2 direction)

@@ -56,6 +56,15 @@
         "com.unity.modules.jsonserialize": "1.0.0"
       }
     },
+    "com.unity.ugui": {
+      "version": "file:E:/Unitys/UnityE/6000.4.2f1/Editor/Data/Resources/PackageManager/BuiltInPackages/com.unity.ugui",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.unity.modules.ui": "1.0.0",
+        "com.unity.modules.imgui": "1.0.0"
+      }
+    },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,
